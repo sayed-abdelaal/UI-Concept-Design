@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Controls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design-control.css">
+</head>
+<body>
+  <div class="controls-layout">
+    <aside class="control-panel">
+      <div class="panel-header">
+        <p class="eyebrow">Visual Editor</p>
+        <h1>Design controls for your markdown spec.</h1>
+        <p class="panel-copy">
+          Change tokens visually, preview them live, and save a managed token block back into your markdown file.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <button class="toolbar-button toolbar-button-primary" type="button" id="connectFileButton">Connect design.md</button>
+        <button class="toolbar-button" type="button" id="saveNowButton">Save now</button>
+        <button class="toolbar-button" type="button" id="resetThemeButton">Reset theme</button>
+      </div>
+
+      <div class="status-box">
+        <p class="status-line"><strong>File:</strong> <span id="fileStatus">Not connected</span></p>
+        <p class="status-line"><strong>Save:</strong> <span id="saveStatus">Waiting for file connection</span></p>
+        <p class="status-line"><strong>API:</strong> <span id="apiStatus">Checking browser support</span></p>
+      </div>
+
+      <form id="designControlForm" class="control-form">
+        <section class="control-group">
+          <div class="group-heading">
+            <h2>Theme mode</h2>
+            <p>Edit the active theme and preview it live.</p>
+          </div>
+          <div class="theme-switcher">
+            <label class="theme-option">
+              <input type="radio" name="themeMode" value="light" checked>
+              <span>Light</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="themeMode" value="dark">
+              <span>Dark</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-heading">
+            <h2>Colors</h2>
+            <p>Core surfaces, text, and accent tokens.</p>
+          </div>
+          <div class="control-grid" id="colorControls"></div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-heading">
+            <h2>Typography</h2>
+            <p>Font stack, sizing, and heading tone.</p>
+          </div>
+          <div class="control-grid" id="typeControls"></div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-heading">
+            <h2>Shape and sizing</h2>
+            <p>Radii, spacing, safe areas, and component sizes.</p>
+          </div>
+          <div class="control-grid" id="shapeControls"></div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-heading">
+            <h2>Shadow</h2>
+            <p>Paste any valid CSS box-shadow value.</p>
+          </div>
+          <label class="control-field control-field-full">
+            <span class="field-label">Shadow style</span>
+            <textarea id="shadowSoft" name="shadowSoft" rows="4"></textarea>
+          </label>
+        </section>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="preview-header">
+        <p class="eyebrow">Live Preview</p>
+        <h2>iPhone 14 preview</h2>
+      </div>
+      <div class="preview-frame">
+        <iframe id="previewFrame" src="design.html" title="Design preview"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <nav class="floating-menu floating-menu-control" aria-label="Project navigation">
+    <button class="floating-menu__toggle" type="button" data-fab-toggle aria-expanded="false" aria-controls="floatingMenuPanel">
+      <span class="floating-menu__toggle-icon" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+    <div class="floating-menu__panel" id="floatingMenuPanel" hidden>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link" href="design.html">
+          <span>V6</span>
+          <strong>Active</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-05-mova-focused.html">
+          <span>V5</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-04-mova-refined.html">
+          <span>V4</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-03-mova-base.html">
+          <span>V3</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-02-airbnb-foundation.html">
+          <span>V2</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-01-foundation.html">
+          <span>V1</span>
+          <strong>Archive</strong>
+        </a>
+      </div>
+      <div class="floating-menu__divider" aria-hidden="true"></div>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link floating-menu__link-active" href="design-control.html">
+          <span>Design Controls</span>
+          <strong>Here</strong>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/design-control.js"></script>
+</body>
+</html>

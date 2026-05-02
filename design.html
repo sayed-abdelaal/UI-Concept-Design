@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V6 Mova Bottom Sheet Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="version-v6">
+  <div class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">Design Version Lab</p>
+      <h1>Mobile app design preview.</h1>
+      <p class="intro">
+        The page shell stays consistent across saved versions. The version menu changes the mobile design view inside
+        the iPhone 14 frame.
+      </p>
+      <div class="theme-toggle" role="group" aria-label="Theme mode">
+        <button class="theme-toggle__button is-active" type="button" data-theme-toggle="light" aria-pressed="true">Light</button>
+        <button class="theme-toggle__button" type="button" data-theme-toggle="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="meta-row">
+        <span class="meta-pill">390 x 844</span>
+        <span class="meta-pill">iPhone 14</span>
+        <span class="meta-pill">V6 Active</span>
+        <span class="meta-pill">Mova Focused</span>
+      </div>
+    </header>
+
+    <main class="screen-preview">
+      <section class="device-stage" aria-label="iPhone 14 preview stage">
+        <div class="phone-hardware">
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <section class="phone-frame" aria-label="Mobile screen preview">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <span class="status-island-space" aria-hidden="true"></span>
+              <div class="status-system" aria-label="Phone status">
+                <span class="signal-icon" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="wifi-icon" aria-hidden="true"></span>
+                <span class="battery-icon" aria-hidden="true">
+                  <span class="battery-level"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="screen-content">
+              <div class="mova-app mova-app-v5" data-mova-app>
+                <section class="mova-screen is-active" data-screen="dashboard">
+                  <div class="mova-screen__scroll mova-screen__scroll-v5">
+                    <header class="mova-topbar mova-topbar-v5">
+                      <div class="mova-identity">
+                        <button class="mova-avatar mova-avatar-v5" type="button" aria-label="Open profile">
+                          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="Maya profile photo">
+                        </button>
+                        <div>
+                          <p class="mova-overline">Good morning</p>
+                          <h2 class="mova-greeting">Let's move, Maya.</h2>
+                        </div>
+                      </div>
+                      <button class="mova-icon-circle mova-icon-circle-v5" type="button" aria-label="Open notifications">
+                        <i class="ph-fill ph-bell"></i>
+                      </button>
+                    </header>
+
+                    <div class="mova-tabpanels">
+                      <section class="mova-tabpanel is-active" data-tab-panel="home">
+                        <div class="mova-v5-hero-shell">
+                          <section class="mova-goal-card mova-goal-card-v5" aria-labelledby="goalMomentumTitle">
+                            <div class="mova-goal-card__row mova-goal-card__row-v5">
+                              <div class="mova-v5-hero-copy">
+                                <p class="mova-overline">Today's goal</p>
+                                <h3 id="goalMomentumTitle">Step momentum</h3>
+                                <div class="mova-goal-copy__divider" aria-hidden="true"></div>
+                                <p class="mova-goal-copy__body">You are 84% of the way there <span>(8,432 of 10,000 steps)</span>.</p>
+                              </div>
+                              <div class="mova-goal-ring-shell">
+                                <div class="mova-goal-ring mova-goal-ring-v5" data-goal-ring>
+                                  <div class="mova-goal-ring__inner">
+                                    <span class="mova-goal-ring__value" data-goal-value>84%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <button class="mova-dark-button mova-dark-button-v5" type="button" data-open-steps>Step breakdown</button>
+                          </section>
+
+                          <div class="mova-stat-grid mova-stat-grid-v5">
+                            <button class="mova-stat-card mova-stat-card-v5" type="button" data-metric-card="calories">
+                              <div class="mova-stat-card__head">
+                                <span class="mova-stat-card__icon"><i class="ph-fill ph-flame"></i></span>
+                                <span class="mova-stat-card__label">Calories</span>
+                              </div>
+                              <strong class="mova-stat-card__value">420 kcal</strong>
+                            </button>
+                            <button class="mova-stat-card mova-stat-card-v5" type="button" data-metric-card="minutes">
+                              <div class="mova-stat-card__head">
+                                <span class="mova-stat-card__icon"><i class="ph-fill ph-timer"></i></span>
+                                <span class="mova-stat-card__label">Active min</span>
+                              </div>
+                              <strong class="mova-stat-card__value">38 min</strong>
+                            </button>
+                            <button class="mova-stat-card mova-stat-card-v5" type="button" data-metric-card="streak">
+                              <div class="mova-stat-card__head">
+                                <span class="mova-stat-card__icon"><i class="ph-fill ph-lightning"></i></span>
+                                <span class="mova-stat-card__label">Streak</span>
+                              </div>
+                              <strong class="mova-stat-card__value">12 days</strong>
+                            </button>
+                          </div>
+                        </div>
+
+                        <section class="mova-session-section">
+                          <div class="mova-session-heading">
+                            <p class="mova-overline">Today's session</p>
+                          </div>
+                          <article class="mova-workout-card mova-workout-card-v5" data-start-workout-card tabindex="0" role="button" aria-label="Open Desk Reset Strength Flow workout">
+                            <div class="mova-workout-card__top mova-workout-card__top-v5">
+                              <div class="mova-workout-card__image">
+                                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Workout session preview">
+                              </div>
+                              <div class="mova-workout-card__content mova-workout-card__content-v5">
+                                <span class="mova-workout-card__badge"><i class="ph-fill ph-timer"></i>22 min</span>
+                                <h3>Desk Reset Strength Flow</h3>
+                              </div>
+                            </div>
+                            <div class="mova-workout-card__meta mova-workout-card__meta-v5">
+                              <span class="mova-chip"><i class="ph-fill ph-list-checks"></i>6 exercises</span>
+                              <span class="mova-chip"><i class="ph-fill ph-barbell"></i>No equipment</span>
+                            </div>
+                            <div class="mova-workout-card__actions mova-workout-card__actions-v5">
+                              <button class="mova-workout-card__skip" type="button" data-session-secondary>Skip for today</button>
+                              <button class="mova-workout-card__cta" type="button" data-start-workout>Start Workout</button>
+                            </div>
+                          </article>
+                          <article class="mova-workout-card mova-workout-card-v5" data-start-workout-card tabindex="0" role="button" aria-label="Open Mobility Reset Flow workout">
+                            <div class="mova-workout-card__top mova-workout-card__top-v5">
+                              <div class="mova-workout-card__image">
+                                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Mobility workout session preview">
+                              </div>
+                              <div class="mova-workout-card__content mova-workout-card__content-v5">
+                                <span class="mova-workout-card__badge"><i class="ph-fill ph-timer"></i>16 min</span>
+                                <h3>Mobility Reset Flow</h3>
+                              </div>
+                            </div>
+                            <div class="mova-workout-card__meta mova-workout-card__meta-v5">
+                              <span class="mova-chip"><i class="ph-fill ph-list-checks"></i>5 exercises</span>
+                              <span class="mova-chip"><i class="ph-fill ph-barbell"></i>No equipment</span>
+                            </div>
+                            <div class="mova-workout-card__actions mova-workout-card__actions-v5">
+                              <button class="mova-workout-card__skip" type="button" data-session-secondary>Save for later</button>
+                              <button class="mova-workout-card__cta" type="button" data-start-workout>Start Workout</button>
+                            </div>
+                          </article>
+                          <article class="mova-workout-card mova-workout-card-v5" data-start-workout-card tabindex="0" role="button" aria-label="Open Core Focus Express workout">
+                            <div class="mova-workout-card__top mova-workout-card__top-v5">
+                              <div class="mova-workout-card__image">
+                                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=500&q=80" alt="Core workout session preview">
+                              </div>
+                              <div class="mova-workout-card__content mova-workout-card__content-v5">
+                                <span class="mova-workout-card__badge"><i class="ph-fill ph-timer"></i>28 min</span>
+                                <h3>Core Focus Express</h3>
+                              </div>
+                            </div>
+                            <div class="mova-workout-card__meta mova-workout-card__meta-v5">
+                              <span class="mova-chip"><i class="ph-fill ph-list-checks"></i>7 exercises</span>
+                              <span class="mova-chip"><i class="ph-fill ph-barbell"></i>Mat optional</span>
+                            </div>
+                            <div class="mova-workout-card__actions mova-workout-card__actions-v5">
+                              <button class="mova-workout-card__skip" type="button" data-session-secondary>Save for later</button>
+                              <button class="mova-workout-card__cta" type="button" data-start-workout>Start Workout</button>
+                            </div>
+                          </article>
+                        </section>
+                      </section>
+
+                      <section class="mova-tabpanel" data-tab-panel="workouts" hidden>
+                        <div class="mova-placeholder-card mova-placeholder-card-v5">
+                          <p class="mova-overline">Programs</p>
+                          <h3>Quick weekday plans</h3>
+                          <p>Browse short guided sessions designed for before work, after meetings, or between calls.</p>
+                        </div>
+                      </section>
+
+                      <section class="mova-tabpanel" data-tab-panel="progress" hidden>
+                        <div class="mova-placeholder-card mova-placeholder-card-v5">
+                          <p class="mova-overline">Progress</p>
+                          <h3>Your weekly momentum</h3>
+                          <p>Steps are up 12%, active minutes are trending upward, and your consistency is holding strong.</p>
+                        </div>
+                      </section>
+
+                      <section class="mova-tabpanel" data-tab-panel="profile" hidden>
+                        <div class="mova-placeholder-card mova-placeholder-card-v5">
+                          <p class="mova-overline">Profile</p>
+                          <h3>Maya Hart</h3>
+                          <p>Busy consultant, morning mover, and currently building a 12-day workout streak.</p>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+
+                  <nav class="mova-tabbar mova-tabbar-v5" aria-label="Bottom tabs">
+                    <span class="mova-tabbar__indicator" aria-hidden="true"></span>
+                    <button class="mova-tabbar__item is-active" type="button" data-tab-target="home">
+                      <i class="ph-fill ph-house-simple"></i>
+                      <span>Home</span>
+                    </button>
+                    <button class="mova-tabbar__item" type="button" data-tab-target="workouts">
+                      <i class="ph-fill ph-barbell"></i>
+                      <span>Workouts</span>
+                    </button>
+                    <button class="mova-tabbar__item" type="button" data-tab-target="progress">
+                      <i class="ph-fill ph-chart-line"></i>
+                      <span>Progress</span>
+                    </button>
+                    <button class="mova-tabbar__item" type="button" data-tab-target="profile">
+                      <i class="ph-fill ph-user-circle"></i>
+                      <span>Profile</span>
+                    </button>
+                  </nav>
+                </section>
+
+                <section class="mova-screen" data-screen="workout" hidden>
+                  <div class="mova-workout-view mova-workout-view-v5">
+                    <header class="mova-workout-header mova-workout-header-v5">
+                      <button class="mova-back-button mova-back-button-v5" type="button" data-end-workout>
+                        <i class="ph ph-arrow-left"></i>
+                      </button>
+                      <div class="mova-progress-head mova-progress-head-v5">
+                        <p class="mova-progress-head__label" data-workout-step-label>Exercise 1 of 6</p>
+                        <div class="mova-progress-bar mova-progress-bar-v5">
+                          <span class="mova-progress-bar__fill" data-workout-progress></span>
+                        </div>
+                      </div>
+                    </header>
+
+                    <div class="mova-v5-workout-visual">
+                      <div class="mova-timer-card mova-timer-card-v5">
+                        <div class="mova-timer-ring mova-timer-ring-v5" data-timer-ring>
+                          <div class="mova-timer-ring__inner">
+                            <span class="mova-timer-ring__time" data-timer-value>45s</span>
+                            <span class="mova-timer-ring__hint">Current interval</span>
+                          </div>
+                        </div>
+                        <button class="mova-secondary-button mova-secondary-button-v5" type="button" data-pause-workout>Pause</button>
+                      </div>
+
+                      <div class="mova-current-exercise mova-current-exercise-v5">
+                        <p class="mova-overline">Current exercise</p>
+                        <h3 data-current-exercise-title>Push-Ups</h3>
+                        <p data-current-exercise-meta>3 sets x 12 reps</p>
+                      </div>
+                    </div>
+
+                    <div class="mova-exercise-list mova-exercise-list-v5" data-exercise-list></div>
+
+                    <button class="mova-primary-button mova-primary-button-v5" type="button" data-mark-done>Mark Done</button>
+                  </div>
+                </section>
+
+                <div class="mova-overlay mova-overlay-bottom-sheet" data-steps-overlay hidden>
+                  <div class="mova-overlay__card mova-overlay__card-v5 mova-overlay__sheet">
+                    <span class="mova-overlay__handle" aria-hidden="true"></span>
+                    <button class="mova-overlay__close" type="button" data-close-steps>
+                      <i class="ph ph-x"></i>
+                    </button>
+                    <p class="mova-overline">Step breakdown</p>
+                    <h3>8,432 steps today</h3>
+                    <ul class="mova-breakdown-list">
+                      <li><span>Morning commute</span><strong>2,140</strong></li>
+                      <li><span>Lunch walk</span><strong>3,020</strong></li>
+                      <li><span>Evening errands</span><strong>3,272</strong></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="mova-overlay" data-rest-overlay hidden>
+                  <div class="mova-overlay__card mova-overlay__card-compact mova-overlay__card-v5">
+                    <p class="mova-overline">Rest period</p>
+                    <h3 data-rest-title>30 seconds rest</h3>
+                    <p>Catch your breath and reset before the next move.</p>
+                    <button class="mova-secondary-button mova-secondary-button-v5" type="button" data-skip-rest>Skip Rest</button>
+                  </div>
+                </div>
+
+                <div class="mova-overlay" data-exercise-preview hidden>
+                  <div class="mova-overlay__card mova-overlay__card-compact mova-overlay__card-v5">
+                    <button class="mova-overlay__close" type="button" data-close-preview>
+                      <i class="ph ph-x"></i>
+                    </button>
+                    <p class="mova-overline">Exercise preview</p>
+                    <h3 data-preview-title>Push-Ups</h3>
+                    <p data-preview-body>Keep your core tight and lower with control until your elbows reach 90 degrees.</p>
+                  </div>
+                </div>
+
+                <div class="mova-overlay mova-overlay-bottom-sheet" data-metric-overlay hidden>
+                  <div class="mova-overlay__card mova-overlay__card-v5 mova-overlay__sheet">
+                    <span class="mova-overlay__handle" aria-hidden="true"></span>
+                    <button class="mova-overlay__close" type="button" data-close-metric>
+                      <i class="ph ph-x"></i>
+                    </button>
+                    <p class="mova-overline" data-metric-sheet-label>Daily metric</p>
+                    <h3 data-metric-sheet-title>Calories burned</h3>
+                    <p data-metric-sheet-body>Most of today's burn came from your morning mobility walk and lunch break circuit.</p>
+                  </div>
+                </div>
+
+                <div class="mova-overlay" data-end-dialog hidden>
+                  <div class="mova-overlay__card mova-overlay__card-compact mova-overlay__card-v5">
+                    <p class="mova-overline">End workout?</p>
+                    <h3>Your session progress will be lost.</h3>
+                    <div class="mova-inline-actions">
+                      <button class="mova-secondary-button mova-secondary-button-v5" type="button" data-cancel-end>Keep Going</button>
+                      <button class="mova-primary-button mova-primary-button--small mova-primary-button-v5" type="button" data-confirm-end>End Workout</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mova-overlay" data-complete-overlay hidden>
+                  <div class="mova-overlay__card mova-overlay__card-complete mova-overlay__card-v5">
+                    <p class="mova-overline">Workout Complete</p>
+                    <h3>You finished strong.</h3>
+                    <div class="mova-complete-stats">
+                      <div><span>Total time</span><strong data-complete-time>18 min</strong></div>
+                      <div><span>Calories</span><strong data-complete-calories>188 kcal</strong></div>
+                    </div>
+                    <button class="mova-primary-button mova-primary-button-v5" type="button" data-back-home>Back to Home</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="floating-menu" aria-label="Project navigation">
+    <button class="floating-menu__toggle" type="button" data-fab-toggle aria-expanded="false" aria-controls="floatingMenuPanel">
+      <span class="floating-menu__toggle-icon" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+    <div class="floating-menu__panel" id="floatingMenuPanel" hidden>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link floating-menu__link-active" href="design.html">
+          <span>V6</span>
+          <strong>Active</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-05-mova-focused.html">
+          <span>V5</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-04-mova-refined.html">
+          <span>V4</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-03-mova-base.html">
+          <span>V3</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-02-airbnb-foundation.html">
+          <span>V2</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="pages/versions/version-01-foundation.html">
+          <span>V1</span>
+          <strong>Archive</strong>
+        </a>
+      </div>
+      <div class="floating-menu__divider" aria-hidden="true"></div>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link" href="design-control.html">
+          <span>Design Controls</span>
+          <strong>Edit</strong>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

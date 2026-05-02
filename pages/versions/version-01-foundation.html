@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V1 Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">Design Version Lab</p>
+      <h1>Mobile app design preview.</h1>
+      <p class="intro">
+        The page shell stays consistent across saved versions. The version menu changes the mobile design view inside
+        the iPhone 14 frame.
+      </p>
+      <div class="theme-toggle" role="group" aria-label="Theme mode">
+        <button class="theme-toggle__button is-active" type="button" data-theme-toggle="light" aria-pressed="true">Light</button>
+        <button class="theme-toggle__button" type="button" data-theme-toggle="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="meta-row">
+        <span class="meta-pill">390 x 844</span>
+        <span class="meta-pill">iPhone 14</span>
+        <span class="meta-pill">V1</span>
+        <span class="meta-pill">First Snapshot</span>
+      </div>
+    </header>
+
+    <main class="screen-preview">
+      <section class="device-stage" aria-label="iPhone 14 preview stage">
+        <div class="phone-hardware">
+          <div class="dynamic-island" aria-hidden="true"></div>
+          <section class="phone-frame" aria-label="Mobile screen preview">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <span class="status-island-space" aria-hidden="true"></span>
+              <div class="status-system" aria-label="Phone status">
+                <span class="signal-icon" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="wifi-icon" aria-hidden="true"></span>
+                <span class="battery-icon" aria-hidden="true">
+                  <span class="battery-level"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="screen-content">
+              <div class="top-nav">
+                <button class="icon-button" type="button" aria-label="Open navigation">
+                  <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+                <p class="brand-mark">airbnb</p>
+                <button class="icon-button" type="button" aria-label="Open profile">
+                  <i class="ph ph-user" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="search-bar-pill">
+                <div class="search-segment">
+                  <p class="segment-label">Where</p>
+                  <p class="segment-value">Search destinations</p>
+                </div>
+                <button class="search-orb" type="button" id="demoButton" aria-label="Search">
+                  <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="hero-card">
+                <p class="label">Version 01 Snapshot</p>
+                <h2>The first saved Airbnb-inspired mobile foundation.</h2>
+                <p class="card-copy">
+                  This archived mobile view is preserved for comparison while `index.html` continues as the latest active version.
+                </p>
+                <button class="primary-btn" type="button">Review Snapshot</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="floating-menu" aria-label="Project navigation">
+    <button class="floating-menu__toggle" type="button" data-fab-toggle aria-expanded="false" aria-controls="floatingMenuPanel">
+      <span class="floating-menu__toggle-icon" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+    <div class="floating-menu__panel" id="floatingMenuPanel" hidden>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link" href="../../design.html">
+          <span>V6</span>
+          <strong>Active</strong>
+        </a>
+        <a class="floating-menu__link" href="version-05-mova-focused.html">
+          <span>V5</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="version-04-mova-refined.html">
+          <span>V4</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="version-03-mova-base.html">
+          <span>V3</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link" href="version-02-airbnb-foundation.html">
+          <span>V2</span>
+          <strong>Archive</strong>
+        </a>
+        <a class="floating-menu__link floating-menu__link-active" href="version-01-foundation.html">
+          <span>V1</span>
+          <strong>Here</strong>
+        </a>
+      </div>
+      <div class="floating-menu__divider" aria-hidden="true"></div>
+      <div class="floating-menu__group">
+        <a class="floating-menu__link" href="../../design-control.html">
+          <span>Design Controls</span>
+          <strong>Edit</strong>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

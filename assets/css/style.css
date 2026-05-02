@@ -1,0 +1,2087 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --canvas: #ffffff;
+  --surface-soft: #f7f7f7;
+  --surface-strong: #f2f2f2;
+  --text: #222222;
+  --body: #3f3f3f;
+  --muted: #6a6a6a;
+  --hairline: #dddddd;
+  --hairline-soft: #ebebeb;
+  --border-strong: #c1c1c1;
+  --accent: #ff385c;
+  --accent-strong: #e00b41;
+  --accent-disabled: #ffd1da;
+  --on-accent: #ffffff;
+  --shadow-soft: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  --device-width: 390px;
+  --device-height: 844px;
+  --safe-top: 54px;
+  --safe-bottom: 34px;
+  --font-family-base: "Poppins", "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-hero: clamp(2rem, 6vw, 3.25rem);
+  --font-size-card-title: 1.75rem;
+  --font-size-body: 1rem;
+  --font-weight-heading: 600;
+  --letter-spacing-heading: -0.03em;
+  --button-height: 48px;
+  --search-orb-size: 48px;
+  --icon-button-size: 32px;
+  --screen-padding-x: 16px;
+  --phone-frame-radius: 36px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(255, 56, 92, 0.08), transparent 30%),
+    linear-gradient(180deg, #fafafa, var(--bg));
+  color: var(--text);
+  font-family: var(--font-family-base);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 80rem);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.app-header {
+  padding: 1rem 0 1.5rem;
+}
+
+.eyebrow,
+.label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.app-header h1 {
+  margin: 0.5rem 0 0.9rem;
+  max-width: 11ch;
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.intro {
+  margin: 0;
+  max-width: 45ch;
+  color: var(--body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+  padding: 0.35rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.theme-toggle__button {
+  border: 0;
+  min-width: 4.5rem;
+  min-height: 2.3rem;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.theme-toggle__button.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.presentation-header {
+  display: grid;
+  gap: 1rem;
+}
+
+.presentation-header .theme-toggle {
+  justify-self: start;
+  width: auto;
+}
+
+.presentation-stack {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.presentation-card {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--canvas) 92%, var(--surface-strong));
+}
+
+.presentation-card h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.presentation-card p {
+  margin: 0;
+  color: var(--body);
+}
+
+.presentation-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--body);
+}
+
+.presentation-list li + li {
+  margin-top: 0.45rem;
+}
+
+.screen-preview {
+  padding-top: 1rem;
+}
+
+.device-stage {
+  display: grid;
+  place-items: center;
+}
+
+.phone-hardware {
+  position: relative;
+  width: min(100%, calc(var(--device-width) + 24px));
+  padding: 12px;
+  border-radius: 48px;
+  background: linear-gradient(180deg, #1d1d1f, #050505);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 2;
+  width: 126px;
+  height: 34px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  transform: translateX(-50%);
+}
+
+.phone-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  border-radius: var(--phone-frame-radius);
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.status-bar {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  right: 20px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 122px 1fr;
+  align-items: center;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.status-time {
+  padding-left: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status-island-space {
+  display: block;
+  width: 100%;
+  height: 1px;
+}
+
+.status-system {
+  display: inline-flex;
+  justify-self: end;
+  gap: 0.36rem;
+  align-items: center;
+  padding-right: 6px;
+}
+
+.signal-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+}
+
+.signal-icon i {
+  display: block;
+  width: 2.5px;
+  border-radius: 999px;
+  background: var(--text);
+}
+
+.signal-icon i:nth-child(1) {
+  height: 4px;
+  opacity: 0.55;
+}
+
+.signal-icon i:nth-child(2) {
+  height: 6px;
+  opacity: 0.7;
+}
+
+.signal-icon i:nth-child(3) {
+  height: 8px;
+  opacity: 0.85;
+}
+
+.signal-icon i:nth-child(4) {
+  height: 10px;
+}
+
+.wifi-icon {
+  position: relative;
+  width: 13px;
+  height: 9px;
+  border-top: 1.8px solid var(--text);
+  border-left: 1.8px solid transparent;
+  border-right: 1.8px solid transparent;
+  border-radius: 50% 50% 0 0;
+}
+
+.wifi-icon::before,
+.wifi-icon::after {
+  position: absolute;
+  left: 50%;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.wifi-icon::before {
+  bottom: -1px;
+  width: 8px;
+  height: 6px;
+  border-top: 1.8px solid var(--text);
+  border-left: 1.8px solid transparent;
+  border-right: 1.8px solid transparent;
+  border-radius: 50% 50% 0 0;
+}
+
+.wifi-icon::after {
+  bottom: -2px;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--text);
+}
+
+.battery-icon {
+  position: relative;
+  width: 23px;
+  height: 11px;
+  border: 1.6px solid var(--text);
+  border-radius: 3.5px;
+}
+
+.battery-icon::after {
+  position: absolute;
+  top: 2.75px;
+  right: -3px;
+  width: 2px;
+  height: 3.75px;
+  border-radius: 0 2px 2px 0;
+  background: var(--text);
+  content: "";
+}
+
+.battery-level {
+  position: absolute;
+  inset: 2px;
+  width: 72%;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.screen-content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.top-nav {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  min-height: 3rem;
+  margin-bottom: 1rem;
+}
+
+.brand-mark {
+  margin: 0;
+  text-align: center;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.icon-button .ph {
+  line-height: 1;
+}
+
+.search-bar-pill {
+  display: grid;
+  grid-template-columns: 1fr var(--search-orb-size);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  margin-bottom: 1.25rem;
+  padding: 8px 8px 8px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: var(--canvas);
+  box-shadow: var(--shadow-soft);
+}
+
+.search-segment {
+  min-width: 0;
+}
+
+.segment-label {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.segment-value {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.search-orb {
+  display: inline-grid;
+  place-items: center;
+  width: var(--search-orb-size);
+  height: var(--search-orb-size);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.search-orb .ph {
+  line-height: 1;
+}
+
+.hero-card {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--hairline-soft);
+}
+
+.hero-card h2 {
+  margin: 0;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.15;
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.label {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.card-copy {
+  margin: 0;
+  color: var(--body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.primary-btn {
+  justify-self: start;
+  border: 0;
+  min-height: var(--button-height);
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.primary-btn:hover,
+.primary-btn:focus-visible {
+  background: var(--accent-strong);
+}
+
+.primary-btn:focus-visible {
+  outline: 3px solid rgba(255, 56, 92, 0.22);
+  outline-offset: 3px;
+}
+
+.floating-menu {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  gap: 0.85rem;
+}
+
+.floating-menu__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 20px 40px rgba(255, 56, 92, 0.28);
+  cursor: pointer;
+}
+
+.floating-menu__toggle-icon {
+  display: inline-grid;
+  gap: 4px;
+}
+
+.floating-menu__toggle-icon i {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.floating-menu__panel {
+  display: grid;
+  gap: 0.6rem;
+  min-width: min(18rem, calc(100vw - 2.5rem));
+  padding: 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+}
+
+.floating-menu__panel[hidden] {
+  display: none;
+}
+
+.floating-menu__group {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.floating-menu__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--hairline-soft);
+}
+
+.floating-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.floating-menu__link span,
+.floating-menu__link strong {
+  font-size: 0.92rem;
+}
+
+.floating-menu__link strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.floating-menu__link-active {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at top, rgba(255, 93, 125, 0.16), transparent 28%),
+    linear-gradient(180deg, #0d0f12, var(--bg));
+}
+
+html[data-theme="dark"] .phone-hardware {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] .meta-pill,
+html[data-theme="dark"] .theme-toggle {
+  background: rgba(24, 26, 29, 0.88);
+}
+
+html[data-theme="dark"] .presentation-card {
+  background: color-mix(in srgb, var(--canvas) 88%, var(--surface-strong));
+  border-color: var(--hairline-soft);
+}
+
+html[data-theme="dark"] .floating-menu__panel {
+  background: rgba(24, 26, 29, 0.96);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.32);
+}
+
+.mova-app {
+  position: relative;
+  height: 100%;
+  color: var(--text);
+  padding: calc(var(--safe-top) + 10px) 12px 10px;
+  overflow: visible;
+}
+
+.mova-screen[hidden],
+.mova-overlay[hidden],
+.mova-tabpanel[hidden] {
+  display: none;
+}
+
+.mova-screen.is-active {
+  display: block;
+  height: 100%;
+}
+
+.mova-screen__scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+  padding-bottom: 6.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mova-screen__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mova-topbar,
+.mova-workout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mova-overline {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mova-greeting,
+.mova-current-exercise h3,
+.mova-placeholder-card h3,
+.mova-overlay__card h3,
+.mova-workout-card h3 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.mova-greeting {
+  font-size: 1.8rem;
+  line-height: 1.05;
+  font-weight: 600;
+}
+
+.mova-avatar,
+.mova-back-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 8%, var(--canvas));
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.mova-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mova-goal-card,
+.mova-workout-card,
+.mova-stat-card,
+.mova-tabbar__item,
+.mova-secondary-button,
+.mova-primary-button,
+.mova-overlay__close {
+  font: inherit;
+}
+
+.mova-goal-card,
+.mova-workout-card,
+.mova-stat-card,
+.mova-placeholder-card,
+.mova-metric-detail,
+.mova-timer-card,
+.mova-current-exercise,
+.mova-exercise-list,
+.mova-overlay__card {
+  border: 1px solid var(--hairline-soft);
+  background: var(--canvas);
+  box-shadow: none;
+}
+
+.mova-goal-card {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.mova-goal-ring,
+.mova-timer-ring {
+  --ring-progress: 0deg;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, var(--canvas) 58%, transparent 59%),
+    conic-gradient(var(--accent) var(--ring-progress), color-mix(in srgb, var(--accent) 14%, var(--canvas)) 0);
+}
+
+.mova-goal-ring__inner,
+.mova-timer-ring__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.mova-goal-ring__value,
+.mova-timer-ring__time {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.mova-goal-ring__label,
+.mova-timer-ring__hint,
+.mova-goal-copy__body,
+.mova-workout-card p,
+.mova-current-exercise p,
+.mova-placeholder-card p,
+.mova-overlay__card p {
+  color: var(--body);
+}
+
+.mova-goal-copy__title {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mova-goal-copy__body,
+.mova-workout-card p,
+.mova-current-exercise p,
+.mova-placeholder-card p,
+.mova-overlay__card p,
+.mova-breakdown-list li,
+.mova-exercise-item__meta {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.mova-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.95rem;
+}
+
+.mova-stat-card,
+.mova-stat-card-wrap {
+  position: relative;
+}
+
+.mova-stat-card {
+  width: 100%;
+  padding: 0.95rem 0.85rem;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mova-stat-card__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.mova-stat-card__value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mova-tooltip {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  width: 12rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: var(--text);
+  color: var(--canvas);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+}
+
+.mova-metric-detail,
+.mova-placeholder-card,
+.mova-current-exercise,
+.mova-exercise-list {
+  margin-top: 0.95rem;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.mova-metric-detail__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mova-workout-card {
+  display: grid;
+  gap: 1.1rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1.15rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, var(--canvas)), var(--canvas));
+  cursor: pointer;
+}
+
+.mova-workout-card h3 {
+  font-size: 1.35rem;
+  line-height: 1.08;
+}
+
+.mova-workout-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mova-workout-card__cta,
+.mova-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.mova-workout-card__skip {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mova-tabbar {
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.7rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--hairline-soft);
+  border-radius: 1.4rem;
+  background: color-mix(in srgb, var(--canvas) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.08);
+}
+
+.mova-tabbar__indicator {
+  position: absolute;
+  top: -0.15rem;
+  left: 0;
+  width: var(--tab-indicator-width, 1.5rem);
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(var(--tab-indicator-x, 0));
+  transition: transform 240ms ease, width 240ms ease, opacity 180ms ease;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.mova-tabbar__item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mova-tabbar__item i {
+  display: block;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.mova-tabbar__item span {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mova-tabbar__item.is-active {
+  color: var(--accent);
+}
+
+.mova-workout-view {
+  display: grid;
+  gap: 1rem;
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mova-workout-view::-webkit-scrollbar {
+  display: none;
+}
+
+.mova-progress-head {
+  flex: 1;
+}
+
+.mova-progress-head__label {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.mova-progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--canvas));
+}
+
+.mova-progress-bar__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.mova-timer-card {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 1.2rem 1rem;
+  border-radius: 1rem;
+}
+
+.mova-secondary-button,
+.mova-primary-button {
+  border: 0;
+  cursor: pointer;
+}
+
+.mova-secondary-button {
+  min-height: 2.7rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.mova-primary-button {
+  width: 100%;
+}
+
+.mova-primary-button--small {
+  width: auto;
+  min-width: 8rem;
+}
+
+.mova-exercise-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.mova-exercise-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--surface-strong) 82%, var(--canvas));
+  cursor: pointer;
+}
+
+.mova-exercise-item__title {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.mova-exercise-item.is-current {
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--hairline));
+  background: color-mix(in srgb, var(--accent) 10%, var(--canvas));
+}
+
+.mova-exercise-item.is-complete {
+  opacity: 0.55;
+}
+
+.mova-check {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--canvas));
+  color: var(--accent);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+.mova-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem 0.85rem 6.2rem;
+  background: rgba(10, 12, 15, 0.36);
+}
+
+.mova-overlay__card {
+  position: relative;
+  width: min(100%, 18rem);
+  padding: 1.2rem;
+  border-radius: 1rem;
+}
+
+.mova-overlay__card-compact {
+  width: min(100%, 16rem);
+}
+
+.mova-overlay__card-complete {
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+.mova-overlay__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.mova-overlay__close i,
+.mova-back-button i {
+  display: block;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mova-breakdown-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mova-breakdown-list li,
+.mova-complete-stats {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mova-breakdown-list li {
+  grid-template-columns: 1fr auto;
+}
+
+.mova-inline-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: stretch;
+}
+
+.mova-inline-actions .mova-secondary-button,
+.mova-inline-actions .mova-primary-button {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.mova-complete-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mova-complete-stats div {
+  padding: 0.8rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent) 10%, var(--canvas));
+}
+
+.mova-complete-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.mova-complete-stats strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .mova-tooltip {
+  background: #f4f4f4;
+  color: #101214;
+}
+
+html[data-theme="dark"] .intro,
+html[data-theme="dark"] .card-copy,
+html[data-theme="dark"] .mova-goal-copy__body,
+html[data-theme="dark"] .mova-workout-card p,
+html[data-theme="dark"] .mova-current-exercise p,
+html[data-theme="dark"] .mova-placeholder-card p,
+html[data-theme="dark"] .mova-overlay__card p,
+html[data-theme="dark"] .mova-breakdown-list li,
+html[data-theme="dark"] .mova-exercise-item__meta,
+html[data-theme="dark"] .mova-progress-head__label {
+  color: var(--body);
+}
+
+html[data-theme="dark"] .mova-stat-card__label,
+html[data-theme="dark"] .mova-overline,
+html[data-theme="dark"] .mova-workout-card__skip,
+html[data-theme="dark"] .floating-menu__link strong,
+html[data-theme="dark"] .meta-pill,
+html[data-theme="dark"] .theme-toggle__button {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .theme-toggle__button.is-active {
+  color: var(--on-accent);
+}
+
+html[data-theme="dark"] .mova-tabbar {
+  background: rgba(24, 26, 29, 0.72);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.24);
+}
+
+.mova-app-v4 .mova-screen__scroll-v4 {
+  display: grid;
+  gap: 0.9rem;
+  padding-bottom: 6.6rem;
+}
+
+.mova-app-v4 .mova-topbar-v4 {
+  margin-bottom: 0.25rem;
+}
+
+.mova-app-v4 .mova-tabpanel.is-active {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mova-app-v4 .mova-v4-hero-shell {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.mova-app-v4 .mova-goal-card-v4 {
+  margin-top: 0;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem 1.1rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 12%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--canvas)), var(--canvas));
+}
+
+.mova-app-v4 .mova-v4-hero-copy h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.mova-app-v4 .mova-goal-ring-v4 {
+  width: 8.65rem;
+}
+
+.mova-app-v4 .mova-stat-grid-v4 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0;
+}
+
+.mova-app-v4 .mova-stat-card-v4 {
+  min-height: 5.35rem;
+  padding: 0.85rem 0.8rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--canvas) 92%, var(--surface-strong));
+}
+
+.mova-app-v4 .mova-metric-detail-v4 {
+  margin-top: 0;
+  padding: 1.05rem 1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--canvas) 86%, var(--surface-strong));
+}
+
+.mova-app-v4 .mova-workout-card-v4 {
+  margin-top: 0;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.95rem;
+  align-items: stretch;
+  padding: 1rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at bottom left, color-mix(in srgb, var(--accent) 14%, transparent), transparent 38%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--canvas)), var(--canvas));
+}
+
+.mova-app-v4 .mova-workout-card__visual {
+  display: grid;
+  align-content: space-between;
+  gap: 0.8rem;
+  padding: 0.9rem 0.7rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent) 10%, var(--canvas));
+}
+
+.mova-app-v4 .mova-workout-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mova-app-v4 .mova-workout-card__stack {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.mova-app-v4 .mova-workout-card__copy-v4 {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mova-app-v4 .mova-workout-card__copy-v4 h3 {
+  font-size: 1.52rem;
+}
+
+.mova-app-v4 .mova-workout-card__actions-v4 {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--hairline-soft));
+}
+
+.mova-app-v4 .mova-workout-card__cta {
+  min-width: 8.4rem;
+}
+
+.mova-app-v4 .mova-placeholder-card-v4,
+.mova-app-v4 .mova-current-exercise-v4,
+.mova-app-v4 .mova-exercise-list-v4,
+.mova-app-v4 .mova-overlay__card-v4 {
+  border-radius: 1rem;
+}
+
+.mova-app-v4 .mova-workout-header-v4 {
+  margin-bottom: 0.2rem;
+}
+
+.mova-app-v4 .mova-progress-head-v4 {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--canvas) 88%, var(--surface-strong));
+  box-shadow: none;
+}
+
+.mova-app-v4 .mova-v4-workout-visual {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.mova-app-v4 .mova-timer-card-v4,
+.mova-app-v4 .mova-current-exercise-v4 {
+  margin-top: 0;
+  height: 100%;
+}
+
+.mova-app-v4 .mova-timer-ring-v4 {
+  width: 9.6rem;
+}
+
+.mova-app-v4 .mova-secondary-button-v4,
+.mova-app-v4 .mova-primary-button-v4 {
+  min-height: 3.1rem;
+}
+
+.mova-app-v4 .mova-primary-button-v4 {
+  border-radius: 1rem;
+}
+
+.mova-app-v4 .mova-tabbar-v4 {
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.55rem;
+  padding: 0.78rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.6rem;
+  overflow: visible;
+}
+
+.mova-app-v4 .mova-tabbar__item {
+  gap: 0.35rem;
+}
+
+.mova-app-v4 .mova-tabbar__item i {
+  font-size: 1.18rem;
+}
+
+.mova-app-v4 .mova-exercise-item {
+  border-radius: 0.9rem;
+}
+
+.mova-app-v4 .mova-overlay__card-v4 {
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 44%),
+    var(--canvas);
+}
+
+.mova-app-v4 [data-end-dialog] .mova-overlay__card-v4 {
+  width: min(100%, 17.25rem);
+  padding: 1rem;
+}
+
+.mova-icon-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--hairline));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.mova-icon-circle i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mova-dark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 999px;
+  background: #161616;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mova-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.1rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-strong) 85%, var(--canvas));
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.mova-chip i {
+  color: var(--accent);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.mova-overlay-bottom-sheet {
+  place-items: end center;
+  padding: 1rem 0.75rem 0.75rem;
+}
+
+.mova-overlay__sheet {
+  width: min(100%, 22rem);
+  padding-top: 1.7rem;
+  border-radius: 1.35rem 1.35rem 1rem 1rem;
+}
+
+.mova-overlay__handle {
+  position: absolute;
+  top: 0.65rem;
+  left: 50%;
+  width: 3rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 30%, transparent);
+  transform: translateX(-50%);
+}
+
+.mova-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.mova-session-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mova-session-heading .mova-overline {
+  margin-bottom: 0;
+}
+
+.mova-app-v5 .mova-screen__scroll-v5 {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 6.7rem;
+}
+
+.mova-app-v5 .mova-topbar-v5 {
+  margin-bottom: 0.1rem;
+}
+
+.mova-app-v5 .mova-avatar-v5 {
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+}
+
+.mova-app-v5 .mova-icon-circle-v5 {
+  flex-shrink: 0;
+}
+
+.mova-app-v5 .mova-v5-hero-shell {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.mova-app-v5 .mova-goal-card-v5 {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0;
+  padding: 1rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 10%, transparent), transparent 48%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, var(--canvas)), var(--canvas));
+}
+
+.mova-app-v5 .mova-goal-card__row-v5 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  align-items: stretch;
+  gap: 0.8rem;
+}
+
+.mova-app-v5 .mova-v5-hero-copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  text-align: left;
+  gap: 0.22rem;
+}
+
+.mova-app-v5 .mova-v5-hero-copy h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.mova-app-v5 .mova-goal-ring-shell {
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  padding: 0.5rem;
+}
+
+.mova-app-v5 .mova-goal-ring-v5 {
+  width: 7.4rem;
+  margin: 0;
+  background:
+    radial-gradient(circle, #ffffff 58%, transparent 59%),
+    conic-gradient(var(--accent) var(--ring-progress), color-mix(in srgb, var(--accent) 18%, #ffffff) 0);
+}
+
+.mova-app-v5 .mova-goal-ring-v5 .mova-goal-ring__value {
+  font-size: 1.55rem;
+}
+
+.mova-app-v5 .mova-goal-ring-v5 .mova-goal-ring__label {
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.mova-app-v5 .mova-goal-card__body {
+  color: var(--body);
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.mova-app-v5 .mova-goal-card__body span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.mova-app-v5 .mova-dark-button-v5 {
+  margin-top: 0.1rem;
+}
+
+.mova-app-v5 .mova-stat-grid-v5 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0;
+}
+
+.mova-app-v5 .mova-stat-card-v5 {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.4rem;
+  min-height: 6rem;
+  padding: 0.8rem 0.8rem 0.9rem;
+  border: 0;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface-strong) 60%, var(--canvas));
+}
+
+.mova-app-v5 .mova-stat-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  color: var(--accent);
+}
+
+.mova-app-v5 .mova-stat-card__icon i {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.mova-app-v5 .mova-stat-card__label {
+  margin-bottom: 0;
+}
+
+.mova-app-v5 .mova-session-section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mova-app-v5 .mova-workout-card-v5 {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0;
+  padding: 1rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at bottom left, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, var(--canvas)), var(--canvas));
+}
+
+.mova-app-v5 .mova-workout-card__top-v5 {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.mova-app-v5 .mova-workout-card__image {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.mova-app-v5 .mova-workout-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mova-app-v5 .mova-workout-card__content-v5 {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  text-align: left;
+}
+
+.mova-app-v5 .mova-workout-card__content-v5 h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.mova-app-v5 .mova-workout-card__meta-v5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.mova-app-v5 .mova-workout-card__actions-v5 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 0.1rem;
+}
+
+.mova-app-v5 .mova-workout-card__actions-v5 .mova-workout-card__skip {
+  justify-self: start;
+}
+
+.mova-app-v5 .mova-workout-card__actions-v5 .mova-workout-card__cta {
+  width: 100%;
+}
+
+.mova-app-v5 .mova-workout-card__cta {
+  min-height: 3rem;
+}
+
+.mova-app-v5 .mova-placeholder-card-v5,
+.mova-app-v5 .mova-current-exercise-v5,
+.mova-app-v5 .mova-exercise-list-v5,
+.mova-app-v5 .mova-overlay__card-v5 {
+  border-radius: 1rem;
+}
+
+.mova-app-v5 .mova-tabbar-v5 {
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.55rem;
+  padding: 0.78rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.6rem;
+  overflow: visible;
+}
+
+.mova-app-v5 .mova-workout-header-v5 {
+  margin-bottom: 0.2rem;
+}
+
+.mova-app-v5 .mova-progress-head-v5 {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--canvas) 88%, var(--surface-strong));
+}
+
+.mova-app-v5 .mova-v5-workout-visual {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0.9rem;
+}
+
+.mova-app-v5 .mova-timer-card-v5,
+.mova-app-v5 .mova-current-exercise-v5 {
+  margin-top: 0;
+  height: 100%;
+}
+
+.mova-app-v5 .mova-timer-ring-v5 {
+  width: 9.6rem;
+}
+
+.mova-app-v5 .mova-secondary-button-v5,
+.mova-app-v5 .mova-primary-button-v5 {
+  min-height: 3.1rem;
+}
+
+.mova-app-v5 .mova-primary-button-v5 {
+  border-radius: 1rem;
+}
+
+.mova-app-v5 [data-end-dialog] .mova-overlay__card-v5 {
+  width: min(100%, 17.25rem);
+  padding: 1rem;
+}
+
+html[data-theme="dark"] .mova-app-v5 .mova-goal-card-v5,
+html[data-theme="dark"] .mova-app-v5 .mova-workout-card-v5,
+html[data-theme="dark"] .mova-app-v5 .mova-progress-head-v5,
+html[data-theme="dark"] .mova-app-v5 .mova-stat-card-v5 {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--canvas) 88%, var(--surface-strong)), var(--canvas));
+}
+
+html[data-theme="dark"] .mova-app-v5 .mova-goal-ring-shell {
+  background: color-mix(in srgb, var(--accent) 18%, var(--canvas));
+}
+
+html[data-theme="dark"] .mova-dark-button {
+  background: #f4f4f4;
+  color: #111315;
+}
+
+html[data-theme="dark"] .mova-app-v4 .mova-goal-card-v4,
+html[data-theme="dark"] .mova-app-v4 .mova-workout-card-v4,
+html[data-theme="dark"] .mova-app-v4 .mova-progress-head-v4,
+html[data-theme="dark"] .mova-app-v4 .mova-workout-card__visual,
+html[data-theme="dark"] .mova-app-v4 .mova-metric-detail-v4 {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--canvas) 88%, var(--surface-strong)), var(--canvas));
+}
+
+.version-v6 .phone-frame {
+  background: color-mix(in srgb, var(--canvas) 42%, var(--surface-strong));
+}
+
+.version-v6 .mova-greeting {
+  font-size: 1.5rem;
+}
+
+.version-v6 .mova-icon-circle-v5 {
+  border-color: var(--hairline);
+  color: var(--muted);
+}
+
+.version-v6 .mova-screen__scroll-v5 {
+  gap: 1.15rem;
+}
+
+.version-v6 .mova-v5-hero-shell {
+  gap: 0.85rem;
+}
+
+.version-v6 .mova-session-section {
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.version-v6 .mova-goal-card-v5,
+.version-v6 .mova-workout-card-v5,
+.version-v6 .mova-stat-card-v5,
+.version-v6 .mova-placeholder-card-v5,
+.version-v6 .mova-timer-card-v5,
+.version-v6 .mova-current-exercise-v5,
+.version-v6 .mova-exercise-list-v5,
+.version-v6 .mova-progress-head-v5,
+.version-v6 .mova-overlay__card-v5 {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.version-v6 .mova-goal-card-v5,
+.version-v6 .mova-workout-card-v5,
+.version-v6 .mova-placeholder-card-v5,
+.version-v6 .mova-timer-card-v5,
+.version-v6 .mova-current-exercise-v5,
+.version-v6 .mova-exercise-list-v5,
+.version-v6 .mova-progress-head-v5,
+.version-v6 .mova-overlay__card-v5 {
+  background: var(--canvas);
+}
+
+.version-v6 .mova-workout-view-v5 {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.version-v6 .mova-workout-header-v5 {
+  margin-bottom: 0;
+}
+
+.version-v6 .mova-v5-workout-visual {
+  gap: 0.8rem;
+}
+
+.version-v6 .mova-goal-card-v5 {
+  gap: 0.95rem;
+}
+
+.version-v6 .mova-goal-card__row-v5 {
+  align-items: start;
+}
+
+.version-v6 .mova-v5-hero-copy {
+  gap: 0rem;
+}
+
+.version-v6 .mova-v5-hero-copy h3 {
+  font-size: 1.25rem;
+}
+
+.version-v6 .mova-goal-copy__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--hairline-soft);
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.version-v6 .mova-goal-card__body {
+  display: none;
+}
+
+.version-v6 .mova-v5-hero-copy .mova-goal-copy__body {
+  color: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.version-v6 .mova-v5-hero-copy .mova-goal-copy__body span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.version-v6 .mova-goal-ring-shell {
+  width: min(100%, 6rem);
+  aspect-ratio: 1;
+  padding: 0.32rem;
+  justify-self: end;
+  align-self: start;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 10%, var(--canvas));
+}
+
+.version-v6 .mova-goal-ring-v5 {
+  width: 100%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, var(--canvas) 0 49%, transparent 50%),
+    conic-gradient(var(--accent) var(--ring-progress), color-mix(in srgb, var(--accent) 16%, var(--canvas)) 0);
+}
+
+.version-v6 .mova-goal-ring-v5 .mova-goal-ring__value {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.version-v6 .mova-goal-ring-v5 .mova-goal-ring__label {
+  display: none;
+}
+
+.version-v6 .mova-stat-grid-v5 {
+  gap: 0.6rem;
+}
+
+.version-v6 .mova-stat-card-v5 {
+  gap: 0.4rem;
+  min-height: 4.45rem;
+  padding: 0.72rem 0.72rem 0.78rem;
+  background: var(--canvas);
+}
+
+.version-v6 .mova-stat-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.version-v6 .mova-stat-card__icon {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.version-v6 .mova-stat-card__icon i {
+  font-size: 0.9rem;
+}
+
+.version-v6 .mova-stat-card__label {
+  font-size: 0.72rem;
+}
+
+.version-v6 [data-start-workout-card] {
+  cursor: pointer;
+}
+
+.version-v6 .mova-workout-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.26rem 0.55rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--muted);
+}
+
+.version-v6 .mova-workout-card__badge i {
+  font-size: 0.82rem;
+  line-height: 1;
+  color: currentColor;
+}
+
+.version-v6 .mova-chip {
+  color: var(--body);
+}
+
+.version-v6 .mova-chip i {
+  color: currentColor;
+}
+
+.version-v6 .mova-workout-card__skip {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  cursor: pointer;
+}
+
+.version-v6 .mova-workout-card__cta {
+  border: 0;
+  cursor: pointer;
+}
+
+.version-v6 .mova-overlay__card-compact {
+  width: min(100%, 16.75rem);
+}
+
+.version-v6 .mova-overlay__card-compact.mova-overlay__card-v5 {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.15rem;
+}
+
+.version-v6 [data-rest-overlay] .mova-overlay__card-v5 {
+  gap: 0.7rem;
+}
+
+.version-v6 [data-end-dialog] .mova-overlay__card-v5 {
+  width: min(100%, 17.5rem);
+  padding: 1.15rem;
+}
+
+.version-v6 [data-end-dialog] .mova-inline-actions {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.version-v6 [data-end-dialog] .mova-inline-actions .mova-secondary-button,
+.version-v6 [data-end-dialog] .mova-inline-actions .mova-primary-button {
+  white-space: normal;
+}
+
+html[data-theme="dark"] .version-v6 .mova-icon-circle-v5 {
+  border-color: var(--hairline);
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .version-v6 .mova-goal-copy__divider {
+  background: var(--hairline-soft);
+}
+
+html[data-theme="dark"] .version-v6 .mova-goal-ring-shell {
+  background: color-mix(in srgb, var(--accent) 14%, var(--canvas));
+}
+
+html[data-theme="dark"] .version-v6 .mova-goal-ring-v5 {
+  background:
+    radial-gradient(circle, var(--canvas) 0 49%, transparent 50%),
+    conic-gradient(var(--accent) var(--ring-progress), color-mix(in srgb, var(--accent) 20%, var(--canvas)) 0);
+}
+
+html[data-theme="dark"] .version-v6 .mova-stat-card__icon {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .version-v6 .mova-chip {
+  color: var(--body);
+}
+
+html[data-theme="dark"] .version-v6 .mova-workout-card__badge {
+  border-color: var(--hairline);
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    align-items: start;
+    padding: 2rem 2rem 3rem;
+  }
+
+  .app-header {
+    padding-top: 3rem;
+  }
+
+  .screen-preview {
+    padding-top: 0;
+  }
+
+  .phone-hardware {
+    width: calc(var(--device-width) + 24px);
+  }
+}
